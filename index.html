@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sir, Online Class?</title>
+    <style>
+        /* CSS for Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #4a90e2;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #yes-btn {
+            background-color: #5cb85c; /* Green */
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #d9534f; /* Red */
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Styling for the hidden result message */
+        #result-message {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none; /* Initially hidden */
+        }
+
+        .yes-response {
+            background-color: #dff0d8; /* Light Green */
+            color: #3c763d;
+        }
+
+        .no-response {
+            background-color: #f2dede; /* Light Red */
+            color: #a94442;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>ma online class ikaw Sir?</h1>
+
+        <div class="button-group">
+            <button id="yes-btn">Oo (Yes)</button>
+            <button id="no-btn">Dili (No)</button>
+        </div>
+
+        <div id="result-message"></div>
+    </div>
+
+    <script>
+        // JavaScript for Interactivity
+        document.addEventListener('DOMContentLoaded', () => {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const resultMessage = document.getElementById('result-message');
+
+            // Function to display the message
+            function displayMessage(message, className) {
+                resultMessage.textContent = message;
+                resultMessage.className = 'yes-response no-response'; // Reset classes
+                resultMessage.classList.add(className);
+                resultMessage.style.display = 'block';
+            }
+
+            // Event listener for the 'Yes' button
+            yesBtn.addEventListener('click', () => {
+                displayMessage(
+                    "Sige Sir, kita-kits sa Zoom! (Okay Sir, see you on Zoom!)",
+                    'yes-response'
+                );
+            });
+
+            // Event listener for the 'No' button
+            noBtn.addEventListener('click', () => {
+                displayMessage(
+                    "Salamat Sir! Pwede na mag-chill. (Thank you Sir! Time to chill.)",
+                    'no-response'
+                );
+            });
+        });
+    </script>
+</body>
+</html>
